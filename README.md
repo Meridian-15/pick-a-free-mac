@@ -55,7 +55,7 @@ It compares the two kinds of chip, not single labels. If everything on your list
 
 - **Usually yes:** Xcode 26 and older, Electron, Tauri, Rust, Go, Python, Node. Xcode can build an app for Apple silicon there, too.
 - **No:** Xcode 27 only runs on Apple silicon. So do tests that need that chip, and tools that only exist for it. Leave `macos-26-intel` off the list for those. The action then can't get you around GitHub's queue, but [your own Mac](#your-own-mac-first) can.
-- **No Apple silicon Mac for a private repository?** We rent out a virtual Mac on a Mac mini M6, and it costs money: [order one for a day](https://roomier.dev/mac/order?for=day&from=action) or run `npx -y roomier mac small --for day`. The order page says what's available now. Xcode isn't installed, because it needs your own Apple account.
+- **No Apple silicon Mac for a private repository?** We rent out a macOS of your own on a Mac mini M6 that nobody else is on, and it costs money: [order one for a day](https://roomier.dev/mac/order?for=day&from=action) or run `npx -y roomier mac small --for day`. The order page says what's available now. Xcode isn't installed, because it needs your own Apple account.
 - **The build itself may take longer.** This action only looks at the wait before it starts. GitHub's Intel macOS runners have four older cores.
 
 So only list what works for you. If there's just one label on the list, there's nothing to pick, and it says so.
@@ -100,6 +100,6 @@ Tried on GitHub's own runners on December 27, 2026: all 6 tests passed with Node
 
 ---
 
-Made by [Roomier](https://roomier.dev/?from=action), Meridian 15 Ltd., Calgary, Canada. We also rent out [virtual Macs for a day, a week or a month](https://roomier.dev/mac/order?for=day&from=action). You only pay for the days you had it: US$15 a day, capped at US$59 a week and US$139 a month. This action works just as well without one. Something wrong? hello@roomier.dev
+Made by [Roomier](https://roomier.dev/?from=action), Meridian 15 Ltd., Calgary, Canada. We also rent out [a Mac to yourself, for a day, a week or a month](https://roomier.dev/mac/order?for=day&from=action). You only pay for the days you had it: US$15 a day, capped at US$59 a week and US$139 a month. This action works just as well without one. Something wrong? hello@roomier.dev
 
 [MIT License](LICENSE). It's free, and we don't promise that a Mac starts when it says so, or that it always answers. Mac and Xcode are trademarks of Apple Inc. GitHub is a trademark of GitHub, Inc.
