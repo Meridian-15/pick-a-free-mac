@@ -1,0 +1,25 @@
+# Copy this to .github/workflows/build.yml and put your own steps at the end.
+name: Build
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  pick:
+    runs-on: ubuntu-slim
+    timeout-minutes: 2
+    outputs:
+      mac: ${{ steps.pick.outputs.mac }}
+    steps:
+      - id: pick
+        uses: Meridian-15/pick-a-free-mac@v1
+        with:
+          macs: macos-latest, macos-26-intel # your favorite first, and only what your build can run on
+
+  build:
+    needs: pick
+    if: ${{ !cancelled() }} # runs even if the job above didn't
+    runs-on: ${{ needs.pick.outputs.mac || 'macos-latest' }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: xcodebuild -version && uname -m

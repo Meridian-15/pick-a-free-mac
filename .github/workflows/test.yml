@@ -1,0 +1,30 @@
+name: Test
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    outputs:
+      mac: ${{ steps.pick.outputs.mac }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node --test
+      - id: pick
+        uses: ./
+        with:
+          macs: macos-latest, macos-26-intel
+
+  on-a-mac:
+    needs: test
+    runs-on: ${{ needs.test.outputs.mac }}
+    timeout-minutes: 5
+    steps:
+      - run: sw_vers && uname -m

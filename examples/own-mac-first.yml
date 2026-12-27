@@ -1,0 +1,28 @@
+# Your own Mac if it's free, otherwise GitHub's. Only for a private repository.
+# Copy this to .github/workflows/build.yml. The secret READ_RUNNERS is explained in the README.
+name: Build
+on: push
+permissions:
+  contents: read
+
+jobs:
+  pick:
+    runs-on: ubuntu-slim
+    timeout-minutes: 2
+    outputs:
+      mac: ${{ steps.pick.outputs.mac }}
+    steps:
+      - id: pick
+        uses: Meridian-15/pick-a-free-mac@v1
+        with:
+          macs: macos-latest, macos-26-intel
+          own: my-mac
+          own-token: ${{ secrets.READ_RUNNERS }}
+
+  build:
+    needs: pick
+    if: ${{ !cancelled() }}
+    runs-on: ${{ needs.pick.outputs.mac || 'macos-latest' }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: xcodebuild -version && uname -m

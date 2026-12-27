@@ -1,0 +1,24 @@
+name: Pick a free Mac
+description: Picks the GitHub Mac that starts right now, from the ones your build can run on. By Roomier, who also rent out whole Macs.
+author: Meridian 15 Ltd.
+branding:
+  icon: cpu
+  color: gray-dark
+inputs:
+  macs:
+    description: 'The Macs your build can run on, your favorite first: "macos-26, macos-26-intel". It only picks one of these.'
+    required: true
+  own:
+    description: The label of your own Mac. It's picked first if it's available.
+    required: false
+  own-token:
+    description: 'Only with own: a token that can read the runners of this repository ("Administration: read"), from a secret. It only goes to GitHub.'
+    required: false
+outputs:
+  mac:
+    description: The label to use in runs-on.
+  why:
+    description: One sentence that says why.
+runs:
+  using: node24
+  main: index.mjs
