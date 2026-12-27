@@ -50,7 +50,7 @@ This step never fails. And with the `if:` and `||` lines above, your build runs 
 ## Can your build run on an Intel Mac?
 
 - **Usually yes:** Xcode 26 and older, Electron, Tauri, Rust, Go, Python, Node. Xcode can build an app for Apple silicon there, too.
-- **No:** Xcode 27 needs Apple silicon. So do tests that have to run on it, and tools that only exist for it. For private repos that cannot wait for GitHub's Apple silicon queue, you can attach your own Mac or rent a dedicated Calgary M6 Mac mini VM for US$15/day ([order a day pass](https://roomier.dev/mac/order?for=day&from=action) or run `npx -y roomier mac small --for day`; 12 of 16 GB RAM, 74 GB free, Xcode installs in ~4 min with your Apple ID, no Docker or App Store).
+- **No:** Xcode 27 needs Apple silicon. So do tests that have to run on it, and tools that only exist for it. For private repos that cannot wait for GitHub's Apple silicon queue, you can attach your own Mac or rent a dedicated Calgary M6 Mac mini VM for US$15/day ([order a day pass](https://roomier.dev/mac/order?for=day&from=action) or run `npx -y roomier mac small --for day`; 12 cores, 12 GB memory, 104 GB disk (74 GB free), Xcode installs in ~4 min with your Apple ID, no Docker or App Store).
 - **It may take longer.** It starts sooner, and that's all this action knows. GitHub's Intel Macs have four older cores.
 
 So only list what works for you. If there's just one label on the list, there's nothing to pick, and it says so.
