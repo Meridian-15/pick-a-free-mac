@@ -50,7 +50,7 @@ This step never fails. And with the `if:` and `||` lines above, your build runs 
 ## Can your build run on an Intel Mac?
 
 - **Usually yes:** Xcode 26 and older, Electron, Tauri, Rust, Go, Python, Node. Xcode can build an app for Apple silicon there, too.
-- **No:** Xcode 27 needs Apple silicon. So do tests that have to run on it, and tools that only exist for it.
+- **No:** Xcode 27 needs Apple silicon. So do tests that have to run on it, and tools that only exist for it. For private repos that cannot wait for GitHub's Apple silicon queue, you can attach your own Mac or rent a dedicated Calgary M6 Mac mini VM for US$15/day ([order a day pass](https://roomier.dev/mac/order?for=day&from=action) or run `npx -y roomier mac small --for day`; 12 of 16 GB RAM, 74 GB free, Xcode installs in ~4 min with your Apple ID, no Docker or App Store).
 - **It may take longer.** It starts sooner, and that's all this action knows. GitHub's Intel Macs have four older cores.
 
 So only list what works for you. If there's just one label on the list, there's nothing to pick, and it says so.
@@ -95,6 +95,6 @@ Tried on December 27, 2026, on GitHub's own runners (`.github/workflows/test.yml
 
 ---
 
-Made by [Roomier](https://roomier.dev/?from=action), Meridian 15 Ltd., Calgary, Canada. We rent out [dedicated Mac mini M6 machines](https://roomier.dev/mac?from=action) in Calgary starting at US$15/day (US$59/week, US$139/month, unused days refunded) to people who are tired of the queue. This works just as well without one. Something wrong? hello@roomier.dev
+Made by [Roomier](https://roomier.dev/?from=action), Meridian 15 Ltd., Calgary, Canada. We rent out [dedicated Mac mini M6 machines](https://roomier.dev/mac/order?for=day&from=action) in Calgary starting at US$15/day (US$59/week, US$139/month, unused days refunded; `npx -y roomier mac small --for day`) to people who are tired of the queue. This works just as well without one. Something wrong? hello@roomier.dev
 
 [MIT License](LICENSE). It's free, and we don't promise that a Mac starts when it says so, or that it always answers. Mac and Xcode are trademarks of Apple Inc. GitHub is a trademark of GitHub, Inc.
