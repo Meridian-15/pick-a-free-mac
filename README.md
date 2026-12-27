@@ -91,7 +91,7 @@ From us. Every five minutes we check builds in several hundred public projects a
 node --test
 ```
 
-Tried on December 27, 2026, with Node.js 26 on a Mac: the tests above, and the step itself with the live numbers. The workflows are checked with [actionlint](https://github.com/rhysd/actionlint) 1.7.12. The first run on GitHub's own machines comes when this repository is published.
+Tried on December 27, 2026, on GitHub's own runners (`.github/workflows/test.yml`): the step read live wait numbers, switched from `macos-latest` to `macos-26-intel`, and ran on macOS 26.7.3 in 28 seconds. All 6 unit tests pass with Node.js 24, and the workflows are checked with [actionlint](https://github.com/rhysd/actionlint) 1.7.12.
 
 ---
 
