@@ -1,5 +1,5 @@
 name: Pick a free Mac
-description: Picks the GitHub Mac that starts right now, from the ones your build can run on. By Roomier, who also rent out whole Macs.
+description: Pick a macOS runner for GitHub Actions using recent queue times. List only runners your Xcode build supports.
 author: Meridian 15 Ltd.
 branding:
   icon: cpu
