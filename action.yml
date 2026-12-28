@@ -1,5 +1,5 @@
 name: Pick a free Mac
-description: Pick a macOS runner for GitHub Actions using recent queue times. List only runners your Xcode build supports.
+description: Bypass GitHub Actions macOS runner queues when jobs are stuck queued. Picks the fastest Apple silicon, Intel, or own Mac.
 author: Meridian 15 Ltd.
 branding:
   icon: cpu

@@ -1,8 +1,12 @@
 # Pick a free Mac
 
-Is your build stuck at "Waiting for a runner to pick up this job", or did it fail with "The job was not acquired by Runner of type hosted"? This action compares how long recent builds waited in the queue for GitHub's Apple silicon and Intel macOS runners, and picks a `runs-on` label from the ones you list. Free, MIT, two short files you can read before you use them.
+GitHub Actions macOS runner stuck queued at "Waiting for a runner to pick up this job", or failing with "The job was not acquired by Runner of type hosted"? This GitHub Action checks recent macOS runner queue times for GitHub's Apple silicon and Intel pools, plus your own self-hosted Mac if you have one, and outputs the fastest `runs-on` label from the list your build supports.
 
-"Free" in the name means not busy. The action picks a label. It doesn't reserve a runner, so your build can still wait. In our sample of the 24 hours before 13:20 UTC on December 27, 2026, 73% of 345 `macos-latest` builds got a runner within two minutes, and 91% of 58 `macos-26-intel` builds did. [The live numbers](https://roomier.dev/mac/github-macos-runners?from=action) change every five minutes.
+Free, MIT, zero dependencies, two short files you can read before you use them.
+
+"Free" means not busy. The action picks a label before your job starts, it doesn't reserve a runner, so a job can still wait. In our 24-hour public-repo sample from December 27 to December 28, 2026 (2,322 builds), 79% of `macos-latest` builds and 72% of `xcode-27` builds got a runner within two minutes, compared with 92% of `macos-15-intel` and 86% of `macos-26-intel`. [The live macOS runner queue numbers](https://roomier.dev/mac/github-macos-runners?from=github) update every five minutes.
+
+## Quick start
 
 Copy this to `.github/workflows/build.yml`:
 
@@ -31,34 +35,34 @@ jobs:
       - run: xcodebuild -version   # your own steps from here
 ```
 
-List the macOS runner labels your build can run on, your favorite first. It only ever picks one of those, or [your own Mac](#your-own-mac-first) if you add it. The log says why, in one sentence:
+List only the macOS runner labels your build can run on, your favorite first. It only ever picks one of those, or [your own Mac](#your-own-mac-first) if you add it. The log says why in one sentence:
 
 > macos-26-intel: 147 of 165 builds in the last 24 hours that asked for Intel got a Mac within two minutes, but only 13 of the last 20 builds that asked for Apple silicon.
 
-That was the real answer on December 27, 2026, at 01:45 UTC.
+That was a real answer on December 27, 2026, at 01:45 UTC.
 
 ## When it switches, and when it doesn't
 
-It stays with your first choice unless recent builds clearly got another one on your list sooner:
+It stays with your first choice unless recent builds clearly got another runner on your list sooner:
 
-| | What it does |
+| Condition | What it does |
 | --- | --- |
-| Nine out of ten builds got your first choice within two minutes | Stays |
-| Another one on your list did at least 15 percentage points better | Switches to that one |
-| No answer after two seconds, numbers older than 20 minutes, or fewer than ten builds to go by | Stays |
+| 90% or more of recent builds got your first choice within two minutes | Stays |
+| Another runner on your list beat your first choice by at least 15 percentage points | Switches to that runner |
+| No answer after 2 seconds, data older than 20 minutes, or fewer than 10 recent builds | Stays |
 
-This step never fails. And with the `if:` and `||` lines above, your build runs even if this step never does. It picks before a build starts, so it can't move one that's already waiting: cancel that one and run it again.
+This step never fails. With the `if:` and `||` lines above, your build still runs even if this step never finishes. It picks before a job starts, so it can't move a job that's already stuck queued: cancel that run and start a new one.
 
-It compares the two kinds of chip, not single labels. If everything on your list is Apple silicon, it stays with the first one.
+It compares chip families (Apple silicon vs. Intel), not single labels. If every label on your list is Apple silicon, it stays with the first one.
 
 ## Can your build run on an Intel macOS runner?
 
-- **Usually yes:** Xcode 26 and older, Electron, Tauri, Rust, Go, Python, Node. Xcode can build an app for Apple silicon there, too.
-- **No:** Xcode 27 only runs on Apple silicon. So do tests that need that chip, and tools that only exist for it. Leave `macos-26-intel` off the list for those. The action then can't get you around GitHub's queue, but [your own Mac](#your-own-mac-first) can.
-- **No Apple silicon Mac for a private repository?** We rent out a macOS of your own on a Mac mini M6 that nobody else is on, and it costs money: [order one for a day](https://roomier.dev/mac/order?for=day&from=action) or run `npx -y roomier mac small --for day`. The order page says what's available now. Xcode isn't installed, because it needs your own Apple account.
-- **The build itself may take longer.** This action only looks at the wait before it starts. GitHub's Intel macOS runners have four older cores.
+- **Usually yes:** Xcode 26 and older, Electron, Tauri, Rust, Go, Python, Node. Xcode on Intel can compile an Apple silicon binary too.
+- **No:** Xcode 27 runs only on Apple silicon. So do tests that require Apple silicon or tools built only for arm64. Leave `macos-26-intel` off the list for those. The action then can't route around GitHub's Apple silicon queue, though [your own self-hosted Mac](#your-own-mac-first) can.
+- **Need a dedicated Apple silicon Mac for private repositories?** Roomier rents [a whole Mac mini M6 in Calgary](https://roomier.dev/mac/order?for=day&from=github) (12 cores, 16 GB of memory, 245 GB of disk with 130 GB free, standard user without `sudo`, or run `npx -y roomier mac small --for day`). US$15 a day, US$59 a week, or US$139 a month, cancel any day and pay only for the days you had it. Xcode installs with one paste and your own Apple account.
+- **Build speed tradeoff:** This action only compares queue wait time before the job starts. GitHub's Intel macOS runners have four older cores, so compile time itself may be slower.
 
-So only list what works for you. If there's just one label on the list, there's nothing to pick, and it says so.
+Only list runners that work for your workflow. If you pass a single label, it keeps that label and logs why.
 
 ## Your own Mac first
 
@@ -69,37 +73,37 @@ So only list what works for you. If there's just one label on the list, there's 
           own-token: ${{ secrets.READ_RUNNERS }}
 ```
 
-If [your own runner](https://docs.github.com/en/actions/concepts/runners/self-hosted-runners) is online and not building anything, it gets the build. If not, one of GitHub's macOS runners does. The whole workflow is in [examples/own-mac-first.yml](examples/own-mac-first.yml).
+If [your self-hosted runner](https://docs.github.com/en/actions/concepts/runners/self-hosted-runners) is online and idle, it gets the job. Otherwise, one of GitHub's macOS runners does. Full example: [examples/own-mac-first.yml](examples/own-mac-first.yml).
 
-1. **Give your Mac a label of its own,** like `my-mac`: in the repository under Settings, Actions, Runners, click your Mac and then the gear next to Labels. `self-hosted` alone could also mean a Linux computer.
-2. **Create a token** that can see whether it's busy: a [fine-grained one](https://github.com/settings/personal-access-tokens/new) for this repository with "Administration: Read-only" and nothing else. If the runner belongs to an organization, it takes the organization permission "Self-hosted runners: Read-only" instead.
+1. **Give your Mac a unique label** like `my-mac` under Settings, Actions, Runners. `self-hosted` alone could match a Linux runner.
+2. **Create a read-only token** so the action can check runner status: a [fine-grained PAT](https://github.com/settings/personal-access-tokens/new) for the repository with "Administration: Read-only" (or for an organization runner, "Self-hosted runners: Read-only").
 3. **Save it** as the repository secret `READ_RUNNERS`.
 
-If two builds start in the same second, both can pick your Mac. The second one then waits for the first.
+If two jobs start in the same second, both can pick your Mac and the second will wait for the first.
 
-A pull request from a fork doesn't get any secrets, so this action won't send a stranger's code to your Mac. That's not enough for a public repository, though: anyone can change the workflow itself in a pull request. [GitHub says to keep your own Mac out of public repositories](https://docs.github.com/en/actions/reference/security/secure-use).
+Pull requests from forks don't receive secrets, so this action won't route a fork PR to your Mac via `READ_RUNNERS`. Even so, [GitHub warns against self-hosted runners on public repositories](https://docs.github.com/en/actions/reference/security/secure-use) because a PR can modify the workflow itself.
 
 ## Where the numbers come from
 
-From us. Every five minutes we check builds in several hundred public projects and how long they waited: [the live numbers, open to everyone](https://roomier.dev/mac/github-macos-runners?from=action). It's a sample, not GitHub's own data, and a good last hour doesn't guarantee the next minute. We're not affiliated with GitHub.
+Every five minutes, Roomier samples public GitHub Actions builds and measures queue wait times: [live macOS runner queue status](https://roomier.dev/mac/github-macos-runners?from=github) (raw daily history in [Meridian-15/mac-data](https://github.com/Meridian-15/mac-data)). It's a sample of public repositories, not official GitHub telemetry, and a fast last hour doesn't guarantee the next minute.
 
-## What it costs, and what leaves your build
+## Cost and privacy
 
-- **Money:** we don't charge anything. The first job takes a few seconds on GitHub's smallest Linux runner. That's free in a public repository. In a private one, GitHub bills it as one minute, [US$0.002](https://docs.github.com/en/billing/reference/actions-runner-pricing) as of December 2026.
-- **Data:** it downloads one file from https://roomier.dev, the same one for everyone. It doesn't send your repository, your name or your list of Macs. Your token only goes to GitHub. All we keep is one line in our logs for 7 days: the time, and the IP address of the machine it ran on, which is GitHub's unless you run it on your own. [Our privacy page](https://roomier.dev/privacy) has the rest.
+- **Cost:** Free action. The `pick` job takes a few seconds on `ubuntu-slim` (free on public repos; billed as 1 Linux minute, [US$0.002](https://docs.github.com/en/billing/reference/actions-runner-pricing) as of December 2026, on private repos).
+- **Privacy:** Downloads one shared public JSON file from `roomier.dev`. It never sends your repository name, workflow, or runner list to us. If you configure `own-token`, that token is sent only to GitHub's API. Server logs keep only timestamp and runner IP for 7 days ([privacy policy](https://roomier.dev/privacy?from=github)).
 
-## Try it and change it
+## Local tests
 
-[pick.mjs](pick.mjs) decides, [index.mjs](index.mjs) asks. No packages, no build step. The tests need Node.js 24 and run without the network:
+[pick.mjs](pick.mjs) decides; [index.mjs](index.mjs) fetches. No dependencies, no build step. Tests require Node.js 24 and run offline:
 
 ```sh
 node --test
 ```
 
-Tried on GitHub's own runners on December 27, 2026: all 6 tests passed with Node.js 24, and the step read the live numbers and picked `macos-26-intel` over `macos-latest`. The build then ran on macOS 26.7.3 on Intel. In [one run](https://github.com/Meridian-15/pick-a-free-mac/actions/runs/52095127229) that runner started after 3 seconds, in [another](https://github.com/Meridian-15/pick-a-free-mac/actions/runs/52098653307) after 4 minutes. The workflows are checked with [actionlint](https://github.com/rhysd/actionlint) 1.7.12.
+Verified on GitHub's runners on December 27, 2026: all 6 unit tests passed on Node.js 24, and the live step picked `macos-26-intel` over `macos-latest` ([run 1: 3s queue](https://github.com/Meridian-15/pick-a-free-mac/actions/runs/52095127229), [run 2: 4m queue](https://github.com/Meridian-15/pick-a-free-mac/actions/runs/52098653307)).
 
 ---
 
-Made by [Roomier](https://roomier.dev/?from=action), Meridian 15 Ltd., Calgary, Canada. We also rent out [a Mac to yourself, for a day, a week or a month](https://roomier.dev/mac/order?for=day&from=action). You only pay for the days you had it: US$15 a day, capped at US$59 a week and US$139 a month. This action works just as well without one. Something wrong? hello@roomier.dev
+Made by [Roomier](https://roomier.dev/?from=github), Meridian 15 Ltd., Calgary, Canada. This action works without renting anything from us. Issues or questions: hello@roomier.dev.
 
-[MIT License](LICENSE). It's free, and we don't promise that a Mac starts when it says so, or that it always answers. Mac and Xcode are trademarks of Apple Inc. GitHub is a trademark of GitHub, Inc.
+[MIT License](LICENSE). Provided without warranty; queue data is best-effort. Not affiliated with Apple or GitHub. Mac and Xcode are trademarks of Apple Inc. GitHub is a trademark of GitHub, Inc.
