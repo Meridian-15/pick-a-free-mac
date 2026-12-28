@@ -1,10 +1,10 @@
 # Pick a free Mac
 
-GitHub Actions macOS runner stuck queued at "Waiting for a runner to pick up this job", or failing with "The job was not acquired by Runner of type hosted"? This GitHub Action checks recent macOS runner queue times for GitHub's Apple silicon and Intel pools, plus your own self-hosted Mac if you have one, and outputs the fastest `runs-on` label from the list your build supports.
+GitHub Actions macOS runner stuck queued at "Waiting for a runner to pick up this job", or failing with "The job was not acquired by Runner of type hosted"? This GitHub Action checks recent macOS runner queue times for GitHub's Apple silicon and Intel pools, plus your own self-hosted Mac if you have one, and gives you the `runs-on` label from your list that recent builds got soonest.
 
 Free, MIT, zero dependencies, two short files you can read before you use them.
 
-"Free" means not busy. The action picks a label before your job starts, it doesn't reserve a runner, so a job can still wait. In our 24-hour public-repo sample from December 27 to December 28, 2026 (2,322 builds), 79% of `macos-latest` builds and 72% of `xcode-27` builds got a runner within two minutes, compared with 92% of `macos-15-intel` and 86% of `macos-26-intel`. [The live macOS runner queue numbers](https://roomier.dev/mac/github-macos-runners?from=github) update every five minutes.
+"Free" means not busy. The action picks a label before your job starts, it doesn't reserve a runner, so a job can still wait. In our 24-hour public-repo sample from December 27 to December 28, 2026 (2,322 builds), 79% of `macos-latest` builds and 72% of `xcode-27` builds got a runner within two minutes, compared with 92% of `macos-15-intel` and 86% of `macos-26-intel`. [The live macOS runner queue numbers](https://roomier.dev/mac/github-macos-runners?from=action) update every five minutes.
 
 ## Quick start
 
@@ -59,7 +59,7 @@ It compares chip families (Apple silicon vs. Intel), not single labels. If every
 
 - **Usually yes:** Xcode 26 and older, Electron, Tauri, Rust, Go, Python, Node. Xcode on Intel can compile an Apple silicon binary too.
 - **No:** Xcode 27 runs only on Apple silicon. So do tests that require Apple silicon or tools built only for arm64. Leave `macos-26-intel` off the list for those. The action then can't route around GitHub's Apple silicon queue, though [your own self-hosted Mac](#your-own-mac-first) can.
-- **Need a dedicated Apple silicon Mac for private repositories?** Roomier rents [a whole Mac mini M6 in Calgary](https://roomier.dev/mac/order?for=day&from=github) (12 cores, 16 GB of memory, 245 GB of disk with 130 GB free, standard user without `sudo`, or run `npx -y roomier mac small --for day`). US$15 a day, US$59 a week, or US$139 a month, cancel any day and pay only for the days you had it. Xcode installs with one paste and your own Apple account.
+- **Need a dedicated Apple silicon Mac for private repositories?** Roomier rents [a whole Mac mini M6 in Calgary](https://roomier.dev/mac/order?for=day&from=action) (12 cores, 16 GB of memory, 245 GB of disk with 130 GB free, standard user without `sudo`, or run `npx -y roomier mac small --for day`). US$15 a day, US$59 a week, or US$139 a month, cancel any day and pay only for the days you had it. Xcode installs with one paste and your own Apple account.
 - **Build speed tradeoff:** This action only compares queue wait time before the job starts. GitHub's Intel macOS runners have four older cores, so compile time itself may be slower.
 
 Only list runners that work for your workflow. If you pass a single label, it keeps that label and logs why.
@@ -85,12 +85,12 @@ Pull requests from forks don't receive secrets, so this action won't route a for
 
 ## Where the numbers come from
 
-Every five minutes, Roomier samples public GitHub Actions builds and measures queue wait times: [live macOS runner queue status](https://roomier.dev/mac/github-macos-runners?from=github) (raw daily history in [Meridian-15/mac-data](https://github.com/Meridian-15/mac-data)). It's a sample of public repositories, not official GitHub telemetry, and a fast last hour doesn't guarantee the next minute.
+Every five minutes, Roomier samples public GitHub Actions builds and measures queue wait times: [live macOS runner queue status](https://roomier.dev/mac/github-macos-runners?from=action) (raw daily history in [Meridian-15/mac-data](https://github.com/Meridian-15/mac-data)). It's a sample of public repositories, not official GitHub telemetry, and a fast last hour doesn't guarantee the next minute.
 
 ## Cost and privacy
 
 - **Cost:** Free action. The `pick` job takes a few seconds on `ubuntu-slim` (free on public repos; billed as 1 Linux minute, [US$0.002](https://docs.github.com/en/billing/reference/actions-runner-pricing) as of December 2026, on private repos).
-- **Privacy:** Downloads one shared public JSON file from `roomier.dev`. It never sends your repository name, workflow, or runner list to us. If you configure `own-token`, that token is sent only to GitHub's API. Server logs keep only timestamp and runner IP for 7 days ([privacy policy](https://roomier.dev/privacy?from=github)).
+- **Privacy:** Downloads one shared public JSON file from `roomier.dev`. It never sends your repository name, workflow, or runner list to us. If you configure `own-token`, that token is sent only to GitHub's API. Server logs keep only timestamp and runner IP for 7 days ([privacy policy](https://roomier.dev/privacy?from=action)).
 
 ## Local tests
 
@@ -104,6 +104,6 @@ Verified on GitHub's runners on December 27, 2026: all 6 unit tests passed on No
 
 ---
 
-Made by [Roomier](https://roomier.dev/?from=github), Meridian 15 Ltd., Calgary, Canada. This action works without renting anything from us. Issues or questions: hello@roomier.dev.
+Made by [Roomier](https://roomier.dev/?from=action), Meridian 15 Ltd., Calgary, Canada. This action works without renting anything from us. Issues or questions: hello@roomier.dev.
 
 [MIT License](LICENSE). Provided without warranty; queue data is best-effort. Not affiliated with Apple or GitHub. Mac and Xcode are trademarks of Apple Inc. GitHub is a trademark of GitHub, Inc.

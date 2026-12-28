@@ -1,5 +1,5 @@
 name: Pick a free Mac
-description: Bypass GitHub Actions macOS runner queues when jobs are stuck queued. Picks the fastest Apple silicon, Intel, or own Mac.
+description: "For macOS jobs stuck queued: picks the runner label recent builds got soonest, Apple silicon, Intel or your own Mac."
 author: Meridian 15 Ltd.
 branding:
   icon: cpu
