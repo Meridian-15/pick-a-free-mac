@@ -59,7 +59,7 @@ It compares chip families (Apple silicon vs. Intel), not single labels. If every
 
 - **Usually yes:** Xcode 26 and older, Electron, Tauri, Rust, Go, Python, Node. Xcode on Intel can compile an Apple silicon binary too.
 - **No:** Xcode 27 runs only on Apple silicon. So do tests that require Apple silicon or tools built only for arm64. Leave `macos-26-intel` off the list for those. The action then can't route around GitHub's Apple silicon queue, though [your own self-hosted Mac](#your-own-mac-first) can.
-- **Need a dedicated Apple silicon Mac for private repositories?** Roomier rents [a whole Mac mini M6 in Calgary](https://roomier.dev/mac/order?for=day&from=action) (12 cores, 16 GB of memory, 245 GB of disk with 130 GB free, standard user without `sudo`, or run `npx -y roomier mac small --for day`). US$15 a day, US$59 a week, or US$139 a month, cancel any day and pay only for the days you had it. Xcode installs with one paste and your own Apple account.
+- **Need a dedicated Apple silicon Mac for private repositories?** Roomier rents [a whole Mac mini M6 in Calgary](https://roomier.dev/mac/order?for=day&from=action) (12 cores, 16 GB of memory, 245 GB of disk with 130 GB free, standard user without `sudo`, or run `npx -y roomier mac small --for day`). US$15 a day, US$59 a week, or US$139 a month, cancel any day and pay only for the days you had it. Xcode 27.3 and the iPhone simulator are already on it, ready to build without an Apple account.
 - **Build speed tradeoff:** This action only compares queue wait time before the job starts. GitHub's Intel macOS runners have four older cores, so compile time itself may be slower.
 
 Only list runners that work for your workflow. If you pass a single label, it keeps that label and logs why.
