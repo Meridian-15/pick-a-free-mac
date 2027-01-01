@@ -85,7 +85,7 @@ Pull requests from forks don't receive secrets, so this action won't route a for
 
 ## Where the numbers come from
 
-Every five minutes, Roomier samples public GitHub Actions builds and measures queue wait times: [live macOS runner queue status](https://roomier.dev/mac/github-macos-runners?from=action) (raw daily history in [Meridian-15/mac-data](https://github.com/Meridian-15/mac-data)). It's a sample of public repositories, not official GitHub telemetry, and a fast last hour doesn't guarantee the next minute.
+Every five minutes, Roomier samples public GitHub Actions builds and measures queue wait times: [live macOS runner queue status](https://roomier.dev/mac/github-macos-runners?from=action) (raw daily history in [Meridian-15/mac-data](https://github.com/Meridian-15/mac-data)) and [free fixes when a GitHub Actions macOS job is queued](https://roomier.dev/mac/github-actions-macos-queued?from=action). It's a sample of public repositories, not official GitHub telemetry, and a fast last hour doesn't guarantee the next minute.
 
 ## Cost and privacy
 
